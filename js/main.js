@@ -260,7 +260,7 @@ function initProjectPage() {
     container.innerHTML = `
       <div class="not-found">
         <p>We couldn't find that project.</p>
-        <a class="back-link" href="index.html">Back to all projects</a>
+        <a class="back-link" href="${cleanLinks ? "/" : "index.html"}">Back to all projects</a>
       </div>`;
     document.title = "Project not found — Point Studio Architecture + Design";
     return;

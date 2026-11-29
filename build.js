@@ -34,7 +34,16 @@ const T = require("./js/templates.js");
 // ---------------------------------------------------------------------------
 // helpers
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
+// Clean page addresses: /about instead of /about.html (vercel.json "cleanUrls"
+// also redirects any old .html link, so bookmarks keep working)
+const cleanPageLinks = (html) =>
+  html
+    .replace(/href="(?:\.\/)?index\.html"/g, 'href="/"')
+    .replace(/href="(?:\.\/)?(about|contact)\.html(#[^"]*)?"/g, 'href="/$1$2"')
+    .split(`${SITE_URL}/about.html`).join(`${SITE_URL}/about`)
+    .split(`${SITE_URL}/contact.html`).join(`${SITE_URL}/contact`);
 const write = (rel, text) => {
+  if (rel.endsWith(".html")) text = cleanPageLinks(text);
   const file = path.join(OUT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, text);
@@ -93,7 +102,7 @@ const studio = {
   email: "hello@pointstudioarch.com",
   address: { "@type": "PostalAddress", addressLocality: "Richmond", addressRegion: "CA", addressCountry: "US" },
   areaServed: { "@type": "Place", name: "San Francisco Bay Area" },
-  founder: { "@id": `${SITE_URL}/about.html#megan` },
+  founder: { "@id": `${SITE_URL}/about#megan` },
   knowsAbout: [
     "Residential architecture",
     "Home remodels",
@@ -107,13 +116,13 @@ const studio = {
 const megan = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": `${SITE_URL}/about.html#megan`,
+  "@id": `${SITE_URL}/about#megan`,
   name: "Megan Lizarraga Marchini",
   jobTitle: "Architect",
   description: "Licensed architect in California with over ten years of design experience.",
   worksFor: { "@id": STUDIO_ID },
   alumniOf: { "@type": "CollegeOrUniversity", name: "California Polytechnic State University, San Luis Obispo" },
-  url: `${SITE_URL}/about.html`
+  url: `${SITE_URL}/about`
 };
 
 // ---------------------------------------------------------------------------
@@ -143,13 +152,13 @@ write("index.html", home);
 
 write("about.html", finishPage(read("about.html"), {
   activePage: "about",
-  canonical: `${SITE_URL}/about.html`,
+  canonical: `${SITE_URL}/about`,
   extraHead: jsonLd(studio) + jsonLd(megan)
 }));
 
 write("contact.html", finishPage(read("contact.html"), {
   activePage: "contact",
-  canonical: `${SITE_URL}/contact.html`
+  canonical: `${SITE_URL}/contact`
 }));
 
 // 3. a page per project, at /projects/<slug>/
@@ -196,8 +205,8 @@ for (const p of PROJECTS) {
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
   `${SITE_URL}/`,
-  `${SITE_URL}/about.html`,
-  `${SITE_URL}/contact.html`,
+  `${SITE_URL}/about`,
+  `${SITE_URL}/contact`,
   ...PROJECTS.filter(isReal).map((p) => `${SITE_URL}/projects/${p.slug}/`)
 ];
 write(
