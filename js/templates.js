@@ -148,9 +148,16 @@
        </section>`
       : "";
 
+    // Optional laptop-only cover (coverLaptop); phones keep "cover"
+    const coverStyle = project.coverPosition ? ` style="object-position: ${project.coverPosition}"` : "";
+    const coverTag = `<img src="${project.cover || project.card || project.image}" alt="${project.title}"${coverStyle} />`;
+    const coverImg = project.coverLaptop
+      ? `<picture><source media="(min-width: 821px)" srcset="${project.coverLaptop}" />${coverTag}</picture>`
+      : coverTag;
+
     return `
     <article class="project-page">
-      <div class="project-cover"><img src="${project.cover || project.card || project.image}" alt="${project.title}"${project.coverPosition ? ` style="object-position: ${project.coverPosition}"` : ""} /></div>
+      <div class="project-cover">${coverImg}</div>
       <header class="project-heading">
         <h1 data-reveal>${project.title}</h1>
         ${scope}

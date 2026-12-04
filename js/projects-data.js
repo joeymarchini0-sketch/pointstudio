@@ -21,6 +21,8 @@
  *     cardTitle: "Glen Park<br />Remodel",// optional: hover title with line break
  *     card: "project-images/glen-park-remodel/card.jpg",  // gallery photo
  *     cover: "project-images/glen-park-remodel/cover.jpg",// full-width top photo
+ *     coverLaptop: "project-images/glen-park-remodel/cover-laptop.jpg",
+ *                                         // optional: a different cover on laptops
  *     coverPosition: "center 70%",        // optional: move the cover crop
  *                                         // (0% = show top, 100% = show bottom)
  *     scope: [                            // lines under the title
@@ -75,6 +77,7 @@ const PROJECTS = [
     cardTitle: "Inner Richmond<br />Addition",
     card: "project-images/inner-richmond-addition/card.jpg",
     cover: "project-images/inner-richmond-addition/cover.jpg",
+    coverLaptop: "project-images/inner-richmond-addition/cover-laptop.jpg", // laptop/desktop only
     coverPosition: "8% top", // keep the watermark (top left) in view
     scope: [
       "3rd floor addition",
