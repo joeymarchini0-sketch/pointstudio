@@ -88,8 +88,8 @@ const PROJECTS = [
     ]
   },
   {
-    slug: "hidden-suite",
-    title: "Hidden Suite",
+    slug: "oak-plaster-suite",
+    title: "Oak &amp; Plaster Suite",
     card: "project-images/hidden-suite/01.jpg",
     cover: "project-images/hidden-suite/cover.jpg",
     coverPosition: "center 78%", // shift the crop down to show the bed

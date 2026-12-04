@@ -26,6 +26,16 @@
       ],
       "destination": "/projects/:slug/",
       "permanent": true
+    },
+    {
+      "source": "/projects/hidden-suite",
+      "destination": "/projects/oak-plaster-suite/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/hidden-suite/",
+      "destination": "/projects/oak-plaster-suite/",
+      "permanent": true
     }
   ]
 }
