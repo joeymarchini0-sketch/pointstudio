@@ -60,8 +60,9 @@ const PROJECTS = [
     slug: "inner-richmond-addition",
     title: "Inner Richmond Addition",
     cardTitle: "Inner Richmond<br />Addition",
-    card: "project-images/inner-richmond-addition/cover.jpg",
+    card: "project-images/inner-richmond-addition/card.jpg",
     cover: "project-images/inner-richmond-addition/cover.jpg",
+    coverPosition: "8% top", // keep the watermark (top left) in view
     scope: [
       "3rd floor addition",
       "Select modifications of existing floorplan",
