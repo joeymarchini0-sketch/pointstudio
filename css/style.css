@@ -427,6 +427,8 @@ main { flex: 1; }
   justify-content: center;
 }
 
+.project-card.is-coming-soon { cursor: default; }
+
 .project-card .card-image {
   position: relative;
   flex: 1 1 auto;

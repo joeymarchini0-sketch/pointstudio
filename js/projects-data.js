@@ -41,6 +41,19 @@
  *     ]
  *   },
  *
+ * COMING SOON (work in progress)
+ *   A card on Selected Work that isn't clickable and has no page yet:
+ *   {
+ *     slug: "calacatta-monet-suite",
+ *     title: "Calacatta Monet Suite",
+ *     cardTitle: "Calacatta Monet Suite<br />Coming Soon",
+ *     comingSoon: true,
+ *     card: "project-images/calacatta-monet-suite/card.jpg"
+ *   },
+ *   It's left out of the Previous / Next links and the sitemap. When it's
+ *   ready, delete the comingSoon line, change cardTitle, and fill in the
+ *   rest from the TEMPLATE (cover, scope, description, blocks, credits).
+ *
  * BLOCKS (any number, any order)
  *   feature – 1 or 2 photos side by side, with text beside them.
  *             side: "left" (photos left of text) or "right".
@@ -130,32 +143,15 @@ const PROJECTS = [
       "Replace this paragraph with a description of the project."
     ]
   },
+  // ---- Coming soon: shown on Selected Work, not clickable (see COMING SOON above) ----
   {
-    slug: "project-4",
-    sheet: "A-04",
-    title: "Project 4",
-    location: "City, CA",
-    year: "2022",
-    category: "Kitchen + Bath",
-    card: "images/projects/project-04.jpg",
-    summary: "A one-line description of this project goes here.",
-    description: [
-      "Replace this paragraph with a description of the project."
-    ]
-  },
-  {
-    slug: "project-5",
-    sheet: "A-05",
-    title: "Project 5",
-    location: "City, CA",
-    year: "2022",
-    category: "ADU",
-    card: "images/projects/project-05.jpg",
-    summary: "A one-line description of this project goes here.",
-    description: [
-      "Replace this paragraph with a description of the project."
-    ]
+    slug: "calacatta-monet-suite",
+    title: "Calacatta Monet Suite",
+    cardTitle: "Calacatta Monet Suite<br />Coming Soon",
+    comingSoon: true,
+    card: "project-images/calacatta-monet-suite/card.jpg"
   }
+  // Next featured project goes here (a 5th slot), when ready.
 ];
 
 // Lets the deploy build (build.js) read this list. Keep this as the last line.

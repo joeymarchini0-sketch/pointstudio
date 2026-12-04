@@ -254,7 +254,7 @@ function initProjectPage() {
 
   // Built pages name their project in <body data-slug>; local files use ?slug=
   const slug = document.body.dataset.slug || new URLSearchParams(window.location.search).get("slug");
-  const project = PROJECTS.find((p) => p.slug === slug);
+  const project = PROJECTS.find((p) => p.slug === slug && !p.comingSoon);
 
   if (!project) {
     container.innerHTML = `

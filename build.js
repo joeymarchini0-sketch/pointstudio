@@ -60,7 +60,7 @@ const jsonLd = (obj) =>
   `  <script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>\n`;
 const year = new Date().getFullYear();
 // Real projects have a cover photo; placeholders don't (kept out of search)
-const isReal = (p) => Boolean(p.cover);
+const isReal = (p) => Boolean(p.cover) && !p.comingSoon;
 
 // Swap an empty container for one with its content already in place
 function fill(html, openTag, content) {
@@ -164,6 +164,7 @@ write("contact.html", finishPage(read("contact.html"), {
 // 3. a page per project, at /projects/<slug>/
 const template = read("project.html");
 for (const p of PROJECTS) {
+  if (p.comingSoon) continue; // no page until it's ready
   const url = `${SITE_URL}/projects/${p.slug}/`;
   const title = `${decode(stripTags(p.title))} — ${T.SITE_NAME}`;
   const desc = summary((p.description && p.description[0]) || `A project by ${T.SITE_NAME}.`);

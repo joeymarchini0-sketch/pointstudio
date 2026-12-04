@@ -61,15 +61,21 @@
 
   function galleryHTML(projects, clean) {
     const cards = projects
-      .map(
-        (p) => `
-      <a class="project-card" href="${projectHref(p.slug, clean)}" data-index>
+      .map((p) => {
+        const inner = `
         <div class="card-image">
           <img src="${p.card || p.image}" alt="${p.title}" />
           <div class="card-hover-title">${p.cardTitle || p.title}</div>
-        </div>
-      </a>`
-      )
+        </div>`;
+        // Coming-soon cards show on the gallery but don't link anywhere yet
+        return p.comingSoon
+          ? `
+      <div class="project-card is-coming-soon" data-index>${inner}
+      </div>`
+          : `
+      <a class="project-card" href="${projectHref(p.slug, clean)}" data-index>${inner}
+      </a>`;
+      })
       .join("");
     return (
       cards +
@@ -89,7 +95,9 @@
   //   { type: "row", photos: [...] }   1–3 photos side by side, matching heights
   //   { type: "text", text: [...] }    a paragraph block on its own
   // Older entries without "blocks" are converted automatically.
-  function projectHTML(project, projects, clean) {
+  function projectHTML(project, allProjects, clean) {
+    // Previous / Next only step through projects that have pages
+    const projects = allProjects.filter((p) => !p.comingSoon || p.slug === project.slug);
     const currentIndex = projects.findIndex((p) => p.slug === project.slug);
     // Previous / next wrap around both ways (1 ← 5, 5 → 1)
     const nextProject = projects[(currentIndex + 1) % projects.length];
