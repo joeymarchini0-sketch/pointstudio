@@ -61,9 +61,12 @@ function initGallery() {
     track.querySelectorAll(".project-card").forEach((card) => {
       const img = card.querySelector("img");
       if (!img.naturalWidth) return;
-      const slot = card.getBoundingClientRect();
+      // Widest a card may be: same as the CSS clamp(320px, 27vw, 480px),
+      // worked out here because Chrome can keep a stale 27vw on some cards
+      // after the window is shrunk to phone size and widened again
+      const slotWidth = Math.min(480, Math.max(320, document.documentElement.clientWidth * 0.27));
       const box = card.querySelector(".card-image").getBoundingClientRect();
-      const w = Math.min(slot.width, box.height * (img.naturalWidth / img.naturalHeight));
+      const w = Math.min(slotWidth, box.height * (img.naturalWidth / img.naturalHeight));
       card.style.flex = `0 0 ${w}px`;
       card.style.width = `${w}px`;
     });
